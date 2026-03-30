@@ -278,6 +278,36 @@ button {
   font-size: 0.95rem;
 }
 
+#status,
+#contractStatus,
+#articleStatus {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.select-tone-blue {
+  background: rgba(117, 188, 255, 0.2);
+  border-color: rgba(117, 188, 255, 0.55);
+  color: #eaf6ff;
+}
+
+.select-tone-green {
+  background: rgba(72, 201, 123, 0.2);
+  border-color: rgba(72, 201, 123, 0.5);
+  color: #effff3;
+}
+
+.select-tone-yellow {
+  background: rgba(255, 210, 92, 0.2);
+  border-color: rgba(255, 210, 92, 0.48);
+  color: #fff9e8;
+}
+
+.select-tone-red {
+  background: rgba(255, 99, 99, 0.2);
+  border-color: rgba(255, 99, 99, 0.5);
+  color: #fff1f1;
+}
+
 .inline-input {
   width: 100%;
   min-width: 0;

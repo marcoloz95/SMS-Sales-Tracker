@@ -48,6 +48,23 @@ const STATUS_OPTIONS = ["Active", "Sale", "Retorno - S", "No - S"];
 const CONTRACT_STATUS_OPTIONS = ["Pending", "Received"];
 const ARTICLE_STATUS_OPTIONS = ["Pending", "Client Review", "Approved"];
 const DEFAULT_EXCHANGE_RATE = 60.55;
+const SELECT_COLOR_MAP = {
+  status: {
+    Active: "select-tone-blue",
+    Sale: "select-tone-green",
+    "Retorno - S": "select-tone-yellow",
+    "No - S": "select-tone-red"
+  },
+  contractStatus: {
+    Pending: "select-tone-yellow",
+    Received: "select-tone-green"
+  },
+  articleStatus: {
+    Pending: "select-tone-blue",
+    "Client Review": "select-tone-yellow",
+    Approved: "select-tone-green"
+  }
+};
 
 function loadEntries() {
   const stored = localStorage.getItem(STORAGE_KEY);
@@ -87,6 +104,9 @@ function resetForm() {
   contractStatusInput.value = "Pending";
   articleStatusInput.value = "Pending";
   valueUsdInput.value = "";
+  applySelectTone(statusInput, "status");
+  applySelectTone(contractStatusInput, "contractStatus");
+  applySelectTone(articleStatusInput, "articleStatus");
 }
 
 function populateForm(entry) {
@@ -97,6 +117,9 @@ function populateForm(entry) {
   contractStatusInput.value = entry.contractStatus;
   articleStatusInput.value = entry.articleStatus;
   valueUsdInput.value = String(entry.valueUsd ?? 0);
+  applySelectTone(statusInput, "status");
+  applySelectTone(contractStatusInput, "contractStatus");
+  applySelectTone(articleStatusInput, "articleStatus");
   countryInput.focus();
 }
 
@@ -126,7 +149,24 @@ function updateEntryField(id, field, value) {
   updateStats();
 }
 
-function buildSelect(options, selectedValue, onChange) {
+function applySelectTone(select, field) {
+  const toneClasses = [
+    "select-tone-blue",
+    "select-tone-green",
+    "select-tone-yellow",
+    "select-tone-red"
+  ];
+
+  select.classList.remove(...toneClasses);
+
+  const toneClass = SELECT_COLOR_MAP[field]?.[select.value];
+
+  if (toneClass) {
+    select.classList.add(toneClass);
+  }
+}
+
+function buildSelect(options, selectedValue, field, onChange) {
   const select = document.createElement("select");
   select.className = "inline-select";
 
@@ -138,7 +178,11 @@ function buildSelect(options, selectedValue, onChange) {
     select.append(option);
   });
 
-  select.addEventListener("change", (event) => onChange(event.target.value));
+  applySelectTone(select, field);
+  select.addEventListener("change", (event) => {
+    applySelectTone(select, field);
+    onChange(event.target.value);
+  });
   return select;
 }
 
@@ -210,7 +254,7 @@ function renderTable() {
 
       const statusCell = document.createElement("td");
       statusCell.append(
-        buildSelect(STATUS_OPTIONS, entry.status, (value) => updateEntryField(entry.id, "status", value))
+        buildSelect(STATUS_OPTIONS, entry.status, "status", (value) => updateEntryField(entry.id, "status", value))
       );
 
       const contractCell = document.createElement("td");
@@ -218,6 +262,7 @@ function renderTable() {
         buildSelect(
           CONTRACT_STATUS_OPTIONS,
           entry.contractStatus,
+          "contractStatus",
           (value) => updateEntryField(entry.id, "contractStatus", value)
         )
       );
@@ -227,6 +272,7 @@ function renderTable() {
         buildSelect(
           ARTICLE_STATUS_OPTIONS,
           entry.articleStatus,
+          "articleStatus",
           (value) => updateEntryField(entry.id, "articleStatus", value)
         )
       );
@@ -314,6 +360,9 @@ form.addEventListener("submit", (event) => {
 resetButton.addEventListener("click", resetForm);
 statusFilter.addEventListener("change", renderTable);
 exchangeRateInput.addEventListener("input", renderTable);
+statusInput.addEventListener("change", () => applySelectTone(statusInput, "status"));
+contractStatusInput.addEventListener("change", () => applySelectTone(contractStatusInput, "contractStatus"));
+articleStatusInput.addEventListener("change", () => applySelectTone(articleStatusInput, "articleStatus"));
 
 entries = normalizeEntries(entries);
 resetForm();
