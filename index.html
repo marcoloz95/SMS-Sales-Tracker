@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero panel">
+      <div>
+        <div class="brand-lockup" aria-label="The Japan Times brand mark">
+          <img src="japan-times-logo.svg" alt="The Japan Times logo" class="brand-logo">
+        </div>
+        <p class="eyebrow">Offline Project Tracker</p>
+        <h1>Sales Tracker</h1>
+        <p class="hero-text">
+          Everything is stored locally in your browser, so the tracker keeps working without internet access.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <article class="stat-card accent">
+          <span id="totalRows">0</span>
+          <p>Total Entries</p>
+        </article>
+        <article class="stat-card">
+          <span id="activeRows">0</span>
+          <p>Active</p>
+        </article>
+        <article class="stat-card">
+          <span id="approvedRows">0</span>
+          <p>Approved Articles</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="panel-heading">
+        <h2>Add or Edit Entry</h2>
+        <p>Use the form below to manage each country and company row.</p>
+      </div>
+
+      <form id="trackerForm" class="tracker-form">
+        <input type="hidden" id="entryId">
+
+        <div class="form-grid">
+          <label>
+            Country
+            <input id="country" name="country" type="text" placeholder="Philippines" required>
+          </label>
+
+          <label>
+            Company
+            <input id="company" name="company" type="text" placeholder="ABC Trading" required>
+          </label>
+        </div>
+
+        <div class="form-grid form-grid-three">
+          <label>
+            Status
+            <select id="status" name="status">
+              <option value="Active">Active</option>
+              <option value="Sale">Sale</option>
+              <option value="Retorno - S">Retorno - S</option>
+              <option value="No - S">No - S</option>
+            </select>
+          </label>
+
+          <label>
+            Contract Status
+            <select id="contractStatus" name="contractStatus">
+              <option value="Pending">Pending</option>
+              <option value="Received">Received</option>
+            </select>
+          </label>
+
+          <label>
+            Article Status
+            <select id="articleStatus" name="articleStatus">
+              <option value="Pending">Pending</option>
+              <option value="Client Review">Client Review</option>
+              <option value="Approved">Approved</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Value (USD)
+            <input id="valueUsd" name="valueUsd" type="number" min="0" step="0.01" placeholder="10000">
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Save Entry</button>
+          <button type="button" id="resetButton" class="btn-secondary">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading table-header">
+        <div>
+          <h2>Tracker Table</h2>
+          <p>Filter the list or edit any row directly from the table. USD values convert to PHP automatically.</p>
+        </div>
+        <div class="table-controls">
+          <label class="filter">
+            Status Filter
+            <select id="statusFilter">
+              <option value="All">All</option>
+              <option value="Active">Active</option>
+              <option value="Sale">Sale</option>
+              <option value="Retorno - S">Retorno - S</option>
+              <option value="No - S">No - S</option>
+            </select>
+          </label>
+          <label class="filter">
+            USD to PHP Rate
+            <input id="exchangeRate" type="number" min="0" step="0.01" value="60.55">
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tracker-table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Country</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Contract Status</th>
+              <th>Article Status</th>
+              <th>Value (USD)</th>
+              <th>Value (PHP)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trackerBody"></tbody>
+          <tfoot>
+            <tr class="totals-row">
+              <td id="totalCountCell"></td>
+              <td colspan="5">Totals</td>
+              <td id="totalValueCell"></td>
+              <td id="totalPhpValueCell"></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="rate-note">Default rate is based on the BAP Spot USD/PHP close of March 27, 2026: 1 USD = 60.55 PHP.</p>
+      <div id="emptyState" class="empty-state" hidden>No entries yet.</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
